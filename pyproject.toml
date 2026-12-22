@@ -41,8 +41,8 @@ dependencies = [
 [project.urls]
 Homepage = "https://resaledataapi.com"
 Documentation = "https://api.resaledataapi.com/docs"
-Repository = "https://github.com/Webest-Group/resaledataapi-mcp"
-Issues = "https://github.com/Webest-Group/resaledataapi-mcp/issues"
+Repository = "https://github.com/wb-data-api/resaledataapi-mcp"
+Issues = "https://github.com/wb-data-api/resaledataapi-mcp/issues"
 
 [project.scripts]
 resaledataapi-mcp = "resaledataapi_mcp.server:main"

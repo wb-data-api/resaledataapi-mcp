@@ -29,13 +29,13 @@ See [`examples/cursor_mcp.json`](examples/cursor_mcp.json) and [`examples/claude
 Run locally over `stdio` using either a direct **`RESALEDATA_API_KEY`** or a free **`RAPIDAPI_KEY`** from RapidAPI Sandbox:
 
 ```bash
-uvx --from git+https://github.com/Webest-Group/resaledataapi-mcp.git resaledataapi-mcp
+uvx --from git+https://github.com/wb-data-api/resaledataapi-mcp.git resaledataapi-mcp
 ```
 
 Or install with `pip`:
 
 ```bash
-pip install git+https://github.com/Webest-Group/resaledataapi-mcp.git
+pip install git+https://github.com/wb-data-api/resaledataapi-mcp.git
 ```
 
 #### Claude Desktop (`claude_desktop_config.json`)
@@ -47,7 +47,7 @@ pip install git+https://github.com/Webest-Group/resaledataapi-mcp.git
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/Webest-Group/resaledataapi-mcp.git",
+        "git+https://github.com/wb-data-api/resaledataapi-mcp.git",
         "resaledataapi-mcp"
       ],
       "env": {

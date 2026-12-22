@@ -14,7 +14,7 @@ startCommand:
   commandFunction: |-
     (config) => ({
       command: 'uvx',
-      args: ['--from', 'git+https://github.com/Webest-Group/resaledataapi-mcp.git', 'resaledataapi-mcp'],
+      args: ['--from', 'git+https://github.com/wb-data-api/resaledataapi-mcp.git', 'resaledataapi-mcp'],
       env: {
         ...(config.resaledataApiKey ? { RESALEDATA_API_KEY: config.resaledataApiKey } : {}),
         ...(config.rapidapiKey ? { RAPIDAPI_KEY: config.rapidapiKey } : {})
