@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.webest-group/resaledataapi-mcp",
+  "description": "Real-time Vivid Seats ticket pricing, 3D seat maps, and Whatnot live commerce inventory MCP server for AI agents.",
+  "repository": {
+    "url": "https://github.com/Webest-Group/resaledataapi-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "transport_type": "streamable-http",
+      "url": "https://mcp.resaledataapi.com/mcp/",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "ResaleDataAPI direct API key",
+          "is_required": true,
+          "is_secret": true
+        }
+      ]
+    }
+  ]
+}

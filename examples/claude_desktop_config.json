@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "resaledataapi-remote": {
+      "type": "http",
+      "url": "https://mcp.resaledataapi.com/mcp/",
+      "headers": {
+        "X-API-Key": "YOUR_RESALEDATA_API_KEY"
+      }
+    },
+    "resaledataapi-local": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/Webest-Group/resaledataapi-mcp.git",
+        "resaledataapi-mcp"
+      ],
+      "env": {
+        "RESALEDATA_API_KEY": "YOUR_RESALEDATA_API_KEY"
+      }
+    }
+  }
+}

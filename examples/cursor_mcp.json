@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "resaledataapi": {
+      "url": "https://mcp.resaledataapi.com/mcp/",
+      "headers": {
+        "X-API-Key": "YOUR_RESALEDATA_API_KEY"
+      }
+    }
+  }
+}

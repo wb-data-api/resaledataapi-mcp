@@ -1,0 +1,22 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      resaledataApiKey:
+        type: string
+        title: ResaleDataAPI Key
+        description: Direct X-API-Key from resaledataapi.com (leave empty if using RapidAPI key).
+      rapidapiKey:
+        type: string
+        title: RapidAPI Key (Optional Free Sandbox)
+        description: RapidAPI key if subscribing via RapidAPI Free Sandbox instead of direct key.
+  commandFunction: |-
+    (config) => ({
+      command: 'uvx',
+      args: ['--from', 'git+https://github.com/Webest-Group/resaledataapi-mcp.git', 'resaledataapi-mcp'],
+      env: {
+        ...(config.resaledataApiKey ? { RESALEDATA_API_KEY: config.resaledataApiKey } : {}),
+        ...(config.rapidapiKey ? { RAPIDAPI_KEY: config.rapidapiKey } : {})
+      }
+    })
