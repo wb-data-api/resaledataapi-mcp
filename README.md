@@ -62,13 +62,14 @@ pip install git+https://github.com/wb-data-api/resaledataapi-mcp.git
 
 ---
 
-## Available MCP Tools (7 Tools)
+## Available MCP Tools (8 Tools)
 
 | Tool Name | Market | Description | Key Parameters |
 | :--- | :--- | :--- | :--- |
 | `vivid_search_events` | Ticketing | Search events by team, artist, venue, or keyword | `query` |
 | `vivid_event_pricing` | Ticketing | Get min, median, listing count, and ticket count summary | `production_id` |
 | `vivid_event_listings` | Ticketing | Fetch section, row, quantity, and all-in ticket prices | `production_id`, `limit` |
+| `vivid_price_history` | Ticketing | Get historical price snapshots and trend summary (Pro/Ultra) | `production_id`, `days` |
 | `whatnot_live_shows` | Live Commerce | List active live streams, optionally by category feed | `feed_id`, `limit` |
 | `whatnot_show_inventory` | Live Commerce | Retrieve shop items and prices inside a live show | `show_id`, `limit` |
 | `whatnot_search_products` | Live Commerce | Search public marketplace product listings by keyword | `query`, `limit` |

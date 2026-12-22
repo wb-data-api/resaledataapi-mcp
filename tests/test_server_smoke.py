@@ -9,6 +9,7 @@ def test_tools_registered() -> None:
         "vivid_search_events",
         "vivid_event_pricing",
         "vivid_event_listings",
+        "vivid_price_history",
         "whatnot_live_shows",
         "whatnot_show_inventory",
         "whatnot_search_products",

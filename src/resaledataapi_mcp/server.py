@@ -77,6 +77,17 @@ async def vivid_event_listings(production_id: int, limit: int = 25) -> Any:
 
 
 @mcp.tool()
+async def vivid_price_history(production_id: int, days: int = 30) -> Any:
+    """Get historical Vivid Seats ticket price snapshots and trend summary (Pro/Ultra)."""
+    capped_days = max(1, min(days, 365))
+    return await _api_get(
+        "vivid",
+        f"/v1/vivid-seats/events/{production_id}/price-history",
+        {"days": capped_days},
+    )
+
+
+@mcp.tool()
 async def whatnot_live_shows(feed_id: Optional[str] = None, limit: int = 10) -> Any:
     """List active Whatnot live shows, optionally filtered by category feed_id."""
     capped = max(1, min(limit, 50))
