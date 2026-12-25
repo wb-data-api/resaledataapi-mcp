@@ -137,14 +137,44 @@ async def whatnot_seller_inventory(
 
 
 @mcp.tool()
-async def watches_search(query: str, category: str = "watch", limit: int = 10) -> Any:
-    """Search non-PII public luxury watch & horology listings by keyword or reference."""
+async def watches_search(
+    query: str,
+    category: str = "watch",
+    currency: str = "USD",
+    min_price: float | None = None,
+    max_price: float | None = None,
+    year_min: int | None = None,
+    year_max: int | None = None,
+    country_code: str = "",
+    seller_type: str = "",
+    condition: str = "",
+    sort: str = "relevance",
+    limit: int = 10,
+) -> Any:
+    """Search non-PII public luxury watch & horology listings with deep price, year, country, seller, condition & sort filters."""
     capped = max(1, min(limit, 50))
-    return await _api_get(
-        "watches",
-        "/v1/watches/search",
-        {"q": query, "category": category, "limit": capped},
-    )
+    params: dict[str, Any] = {
+        "q": query,
+        "category": category,
+        "currency": currency.strip().upper() or "USD",
+        "sort": sort,
+        "limit": capped,
+    }
+    if min_price is not None:
+        params["min_price"] = min_price
+    if max_price is not None:
+        params["max_price"] = max_price
+    if year_min is not None:
+        params["year_min"] = year_min
+    if year_max is not None:
+        params["year_max"] = year_max
+    if country_code.strip():
+        params["country_code"] = country_code.strip().upper()
+    if seller_type.strip():
+        params["seller_type"] = seller_type.strip().lower()
+    if condition.strip():
+        params["condition"] = condition.strip()
+    return await _api_get("watches", "/v1/watches/search", params)
 
 
 @mcp.tool()
