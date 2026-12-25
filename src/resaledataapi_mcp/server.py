@@ -1,4 +1,4 @@
-"""Stdio MCP server wrapping ResaleDataAPI REST endpoints for Vivid Seats & Whatnot."""
+"""Stdio MCP server wrapping ResaleDataAPI REST endpoints for Vivid Seats, Whatnot & Luxury Watches."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ DEFAULT_BASE_URL = "https://api.resaledataapi.com"
 RAPIDAPI_HOSTS = {
     "vivid": "secondary-ticket-market-data-3d-seat-map-api.p.rapidapi.com",
     "whatnot": "live-commerce-product-seller-shop-intelligence-api.p.rapidapi.com",
+    "watches": "luxury-watch-market-price-reference-index-api.p.rapidapi.com",
 }
 
 mcp = FastMCP("ResaleDataAPI")
@@ -132,6 +133,48 @@ async def whatnot_seller_inventory(
         "whatnot",
         f"/v1/whatnot/sellers/{username}/inventory",
         {"q": query, "limit": capped},
+    )
+
+
+@mcp.tool()
+async def watches_search(query: str, category: str = "watch", limit: int = 10) -> Any:
+    """Search non-PII public luxury watch & horology listings by keyword or reference."""
+    capped = max(1, min(limit, 50))
+    return await _api_get(
+        "watches",
+        "/v1/watches/search",
+        {"q": query, "category": category, "limit": capped},
+    )
+
+
+@mcp.tool()
+async def watches_listing_detail(source_id: str, currency: str = "USD") -> Any:
+    """Fetch normalized 17-field non-PII specifications for a single public watch listing."""
+    return await _api_get(
+        "watches",
+        f"/v1/watches/listings/{source_id.strip()}",
+        {"currency": currency.strip().upper() or "USD"},
+    )
+
+
+@mcp.tool()
+async def watches_reference_market(ref_number: str, currency: str = "USD") -> Any:
+    """Compute watch-only market price percentiles (min/p25/median/p75/max/mean) for a reference."""
+    return await _api_get(
+        "watches",
+        f"/v1/watches/references/{ref_number.strip()}/market",
+        {"currency": currency.strip().upper() or "USD"},
+    )
+
+
+@mcp.tool()
+async def watches_reference_history(ref_number: str, days: int = 90, currency: str = "USD") -> Any:
+    """Get historical watch price snapshots (daily min/p25/median/p75/max) for a reference (Pro/Scale)."""
+    capped_days = max(1, min(days, 365))
+    return await _api_get(
+        "watches",
+        f"/v1/watches/references/{ref_number.strip()}/history",
+        {"days": capped_days, "currency": currency.strip().upper() or "USD"},
     )
 
 
